@@ -1,0 +1,379 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif}
+.pw{padding:1.5rem 0 2.5rem;width:100%}
+
+/* Cover */
+.cover{background:linear-gradient(135deg,#1A1917 0%,#2D1B0E 60%,#5C3317 100%);border-radius:12px;padding:1.75rem;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.cover::before{content:'🍿';position:absolute;right:1.5rem;top:50%;transform:translateY(-50%);font-size:4rem;opacity:.15}
+.cover-badge{display:inline-block;font-size:10px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#F5C842;border:1px solid #F5C842;padding:3px 10px;border-radius:20px;margin-bottom:.75rem}
+.cover-title{font-size:22px;font-weight:700;color:#fff;line-height:1.25;margin-bottom:.4rem}
+.cover-title em{color:#F5C842;font-style:normal}
+.cover-sub{font-size:12.5px;color:#A09D97;line-height:1.6;max-width:480px}
+.cover-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:.9rem}
+.chip{font-size:11px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.08);color:#ccc}
+
+/* Nav */
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:1.25rem}
+.ntab{padding:5px 13px;border-radius:20px;font-size:12px;font-weight:500;cursor:pointer;border:.5px solid #D8D5CC;color:#666;background:#fff;transition:all .15s;white-space:nowrap}
+.ntab:hover{background:#f5f3ee}
+.ntab.on{background:#f5f3ee;color:#1A1917;border-color:#999}
+.ntab.c0.on{border-left:3px solid #D85A30}
+.ntab.c1.on{border-left:3px solid #534AB7}
+.ntab.c2.on{border-left:3px solid #0F6E56}
+.ntab.c3.on{border-left:3px solid #185FA5}
+.ntab.c4.on{border-left:3px solid #BA7517}
+.ntab.c5.on{border-left:3px solid #993556}
+
+/* Panels */
+.panel{display:none}
+.panel.on{display:block;animation:fi .2s ease}
+@keyframes fi{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+
+/* Cards */
+.card{background:#fff;border:.5px solid #E0DDD6;border-radius:10px;padding:1rem 1.25rem;margin-bottom:.6rem}
+.card-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999;margin-bottom:3px}
+.card-val{font-size:13.5px;color:#1A1917;line-height:1.6}
+.card-val strong{font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+
+/* Section title */
+.stitle{font-size:17px;font-weight:700;color:#1A1917;margin-bottom:.3rem}
+.sdesc{font-size:12.5px;color:#888;margin-bottom:1rem;line-height:1.55}
+
+/* Highlight boxes */
+.hbox{border-radius:8px;padding:.85rem 1rem;margin-bottom:.6rem;font-size:13px;line-height:1.65}
+.hb-coral{background:#FAECE7;color:#712B13;border:.5px solid #F5C4B3;border-left:3px solid #D85A30}
+.hb-purple{background:#EEEDFE;color:#3C3489;border:.5px solid #CECBF6;border-left:3px solid #534AB7}
+.hb-green{background:#EAF3DE;color:#27500A;border:.5px solid #C0DD97;border-left:3px solid #0F6E56}
+.hb-blue{background:#E6F1FB;color:#0C447C;border:.5px solid #B5D4F4;border-left:3px solid #185FA5}
+.hb-amber{background:#FAEEDA;color:#633806;border:.5px solid #FAC775;border-left:3px solid #BA7517}
+.hb-gray{background:#F5F3EE;color:#444;border:.5px solid #E0DDD6}
+.hb-warn{background:#FDF6E3;color:#7A5C00;border:.5px solid #F0D980;border-left:3px solid #BA7517}
+
+/* Stack de valor */
+.stack-row{display:flex;justify-content:space-between;align-items:center;padding:.6rem .85rem;border-radius:6px;margin-bottom:4px;font-size:13px}
+.stack-row:nth-child(odd){background:#F5F3EE}
+.stack-row:nth-child(even){background:#EEEDFE}
+.stack-name{color:#1A1917;font-weight:500;flex:1}
+.stack-price{color:#534AB7;font-weight:700;white-space:nowrap;margin-left:1rem}
+.stack-total{display:flex;justify-content:space-between;align-items:center;padding:.75rem .85rem;border-radius:6px;background:#1A1917;color:#fff;font-size:14px;font-weight:700;margin-top:4px}
+.stack-real{display:flex;justify-content:space-between;align-items:center;padding:.65rem .85rem;border-radius:6px;background:#0F6E56;color:#fff;font-size:14px;font-weight:700;margin-top:4px}
+
+/* Escalera de valor */
+.ladder{display:flex;flex-direction:column;gap:4px;margin-bottom:.6rem}
+.lrung{border-radius:8px;padding:.75rem 1rem;display:flex;align-items:flex-start;gap:.75rem}
+.lnum{font-size:1.4rem;font-weight:700;opacity:.25;flex-shrink:0;line-height:1}
+.linfo .ltitle{font-size:13.5px;font-weight:600;color:#1A1917;margin-bottom:2px}
+.linfo .ldesc{font-size:12px;color:#666;line-height:1.5}
+.linfo .lprice{font-size:12px;font-weight:700;margin-top:4px}
+
+/* Timeline */
+.tl{position:relative;padding-left:1.5rem;margin-bottom:.6rem}
+.tl::before{content:'';position:absolute;left:6px;top:8px;bottom:8px;width:1.5px;background:#E0DDD6}
+.tl-item{position:relative;margin-bottom:.9rem}
+.tl-item::before{content:'';position:absolute;left:-1.35rem;top:5px;width:10px;height:10px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px #D85A30}
+.tl-week{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:#D85A30;margin-bottom:2px}
+.tl-task{font-size:13px;color:#1A1917;line-height:1.55;font-weight:500;margin-bottom:2px}
+.tl-sub{font-size:12px;color:#888;line-height:1.5}
+
+/* Objeciones */
+.obj-row{background:#fff;border:.5px solid #E0DDD6;border-radius:8px;padding:.85rem 1rem;margin-bottom:.5rem}
+.obj-q{font-size:13px;font-weight:600;color:#D85A30;margin-bottom:4px}
+.obj-a{font-size:12.5px;color:#444;line-height:1.6}
+
+/* KPIs */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.5rem;margin-bottom:.6rem}
+.kpi{background:#F5F3EE;border-radius:8px;padding:.65rem .85rem;text-align:center}
+.kpi-l{font-size:10px;color:#999;margin-bottom:2px}
+.kpi-v{font-size:17px;font-weight:700;color:#1A1917}
+
+/* Copy blocks */
+.copy{background:#F5F3EE;border-radius:7px;padding:.75rem 1rem;font-size:12.5px;color:#444;line-height:1.7;font-family:'Courier New',monospace;margin-bottom:.5rem;border-left:2.5px solid #BA7517;white-space:pre-wrap}
+.copy-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#999;margin-bottom:3px}
+
+.action-btn{display:inline-block;padding:6px 14px;border-radius:7px;font-size:12px;cursor:pointer;border:.5px solid #D8D5CC;background:#fff;color:#666;transition:all .15s;margin-top:.75rem;margin-right:6px}
+.action-btn:hover{background:#F5F3EE;color:#1A1917}
+.divider{height:.5px;background:#E0DDD6;margin:.85rem 0}
+</style>
+
+<div class="pw">
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-badge">Sistema Neira · Plan Completo</div>
+  <div class="cover-title">🍿 <em>Palomitas que Pagan</em></div>
+  <div class="cover-sub">Negocio digital B2C · Mercado de riqueza · LATAM · Infoproducto + Masterclass + Mentoría 1:1 · Elaborado por Juan Carlos Neira</div>
+  <div class="cover-chips">
+    <span class="chip">0 clientes → meta $80M COP/año</span>
+    <span class="chip">Nicho: emprendimiento digital snack gourmet</span>
+    <span class="chip">5–10 hrs/semana disponibles</span>
+    <span class="chip">Urgencia: 7/10</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<div class="nav">
+  <div class="ntab c0 on" onclick="sw(0)">Diagnóstico</div>
+  <div class="ntab c1" onclick="sw(1)">Avatar</div>
+  <div class="ntab c2" onclick="sw(2)">Grand Slam Offer</div>
+  <div class="ntab c3" onclick="sw(3)">Plan 90 días</div>
+  <div class="ntab c4" onclick="sw(4)">Mensajes &amp; Copy</div>
+  <div class="ntab c5" onclick="sw(5)">Alerta Crítica</div>
+</div>
+
+<!-- ═══ PANEL 0: DIAGNÓSTICO ═══ -->
+<div class="panel on" id="p0">
+  <div class="stitle">Diagnóstico del negocio</div>
+  <div class="sdesc">Lo que tu diagnóstico revela aplicando el Sistema Neira. Primero la realidad, luego el plan.</div>
+
+  <div class="hb-green hbox"><strong>El insight clave:</strong> Palomitas que Pagan es un negocio brillantemente estructurado. Usas un producto físico de alto deseo (palomitas gourmet) como vehículo para vender educación digital — eso reduce la fricción de entrada porque el avatar no siente que "compra un curso más", sino que descubre un negocio. Es un modelo que Hormozi llama <em>lead product con transformación integrada</em>.</div>
+
+  <div class="grid2">
+    <div class="card"><div class="card-label">Mercado eterno</div><div class="card-val">Riqueza — específicamente <strong>libertad financiera desde casa</strong>. Mercado con dolor agudo y billetera activa.</div></div>
+    <div class="card"><div class="card-label">Modelo de negocio</div><div class="card-val">Infoproducto de entrada (ebook) → Masterclass → Mentoría 1:1. Escalera de valor correctamente estructurada.</div></div>
+    <div class="card"><div class="card-label">Ticket promedio</div><div class="card-val"><strong>$257.052 COP</strong> (~$63 USD). Correcto para el nivel de confianza cero. Permite escalar rápido con volumen.</div></div>
+    <div class="card"><div class="card-label">Situación real</div><div class="card-val"><strong>0 clientes, 0 audiencia, 0 ingresos.</strong> Negocio nuevo. El plan empieza desde validación, no desde escala.</div></div>
+    <div class="card"><div class="card-label">Mayor activo</div><div class="card-val">Conocimiento en automatización + IA + marketing digital. Eso diferencia radicalmente de cualquier competidor en este nicho.</div></div>
+    <div class="card"><div class="card-label">Mayor riesgo</div><div class="card-val">Quedarse en el aprendizaje y no ejecutar. Con 5–10 hrs/semana el plan debe ser hiperespecífico y secuencial.</div></div>
+  </div>
+
+  <div class="hb-warn hbox"><strong>Lo que Hormozi diría aquí:</strong> "El problema no es la oferta. El problema es que nadie la ha visto todavía. Para alguien con 0 audiencia, los primeros 30 días son únicamente de outreach caliente y validación con dinero real — no de construir el producto perfecto."</div>
+
+  <div class="card"><div class="card-label">Análisis del diferenciador</div><div class="card-val">Tu diferenciador real no son las palomitas — es que eres el único en este nicho que combina <strong>el producto físico + el sistema digital + automatización e IA</strong>. Eso multiplica el valor percibido porque el avatar no solo aprende a vender palomitas, aprende a montar cualquier negocio digital. Las palomitas son el gancho. El sistema es el valor.</div></div>
+
+  <button class="action-btn" onclick="sendPrompt('Dame los números de cuántas ventas necesito para llegar a $80M COP en 12 meses con la escalera de valor de Palomitas que Pagan')">Calcular matemáticas del negocio ↗</button>
+</div>
+
+<!-- ═══ PANEL 1: AVATAR ═══ -->
+<div class="panel" id="p1">
+  <div class="stitle">Avatar — Método Kennedy</div>
+  <div class="sdesc">Tu cliente ideal construido desde tus propias respuestas del diagnóstico.</div>
+
+  <div class="hb-purple hbox"><strong>Nombre del avatar:</strong> "Camila / Diego" — 28–42 años, Colombia/LATAM, trabaja en relación de dependencia o tiene ingresos irregulares, siente que el tiempo se le acaba para montarse su propio negocio.</div>
+
+  <div class="grid2">
+    <div class="card"><div class="card-label">Miedo de las 3am</div><div class="card-val">"Otro mes pasó y sigo sin generar nada propio. Todos mis compañeros siguen igual o peor. ¿Y si intento algo y pierdo el poco dinero que tengo? ¿Y si vuelvo a fracasar?"</div></div>
+    <div class="card"><div class="card-label">Deseo #1</div><div class="card-val">Generar sus primeros $500 USD desde casa, sin local, sin jefe — con algo que sienta que puede dominar y enseñarle a otros.</div></div>
+    <div class="card"><div class="card-label">Frustración con soluciones previas</div><div class="card-val">Ya compró cursos que no terminó. Intentó vender por redes y no supo qué publicar. Tiene miedo de invertir y perder otra vez. Procrastina infinitamente en el "prepararse".</div></div>
+    <div class="card"><div class="card-label">Vergüenza que no dice</div><div class="card-val">Que lleva meses "armando" algo y no ha vendido nada. Que sus cercanos ya no le preguntan qué tal va el negocio porque saben que no ha arrancado.</div></div>
+    <div class="card"><div class="card-label">Sueño secreto</div><div class="card-val">Que alguien en su familia le pregunte "¿cómo hiciste eso?" y poder contarles que construyó un sistema de ingresos desde cero, solo, desde casa.</div></div>
+    <div class="card"><div class="card-label">Por qué le atrae las palomitas</div><div class="card-val">Es tangible, fácil de entender, llamativo para mostrarle a otros, y parece mucho más alcanzable que "montar una agencia" o "vender software". Baja la barrera mental de entrada.</div></div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="card-label" style="margin-bottom:6px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">Sus palabras exactas — usar en todo el copy</div>
+  <div class="hb-gray hbox">"Quiero montar mi propio negocio desde casa pero no sé por dónde empezar."</div>
+  <div class="hb-gray hbox">"He intentado vender cosas por internet y nunca me funcionó. Siempre me quedo a mitad del camino."</div>
+  <div class="hb-gray hbox">"Necesito algo que funcione de verdad, paso a paso, que no me pida tener local ni experiencia."</div>
+  <div class="hb-gray hbox">"Las palomitas gourmet las vi en una boda y pensé: ¿por qué nadie está vendiendo esto por internet?"</div>
+
+  <button class="action-btn" onclick="sendPrompt('Escribe 5 hooks para Reels de Palomitas que Pagan usando las palabras exactas del avatar Camila/Diego')">Crear hooks con estas palabras ↗</button>
+</div>
+
+<!-- ═══ PANEL 2: GRAND SLAM OFFER ═══ -->
+<div class="panel" id="p2">
+  <div class="stitle">La Grand Slam Offer</div>
+  <div class="sdesc">Oferta tan clara y deseable que decir NO se sienta como un error. Aplicando la ecuación de valor de Hormozi.</div>
+
+  <div class="hb-green hbox"><strong>Nombre de la oferta (fórmula MAGIC):</strong> <strong>"Palomitas que Pagan — El Sistema Completo: De $0 a tu Primer Ingreso Digital en 30 Días, Desde Casa, Sin Local ni Experiencia Previa"</strong></div>
+
+  <div class="stitle" style="font-size:14px;margin:.75rem 0 .4rem">Escalera de valor completa</div>
+  <div class="ladder">
+    <div class="lrung" style="background:#F5F3EE">
+      <div class="lnum">1</div>
+      <div class="linfo">
+        <div class="ltitle">ENTRADA — eBook "35 Recetas Gourmet + Cómo Venderlas Online"</div>
+        <div class="ldesc">Lead magnet de pago. Bajo riesgo. Da una victoria rápida. Prepara para la masterclass.</div>
+        <div class="lprice" style="color:#D85A30">$33.700 COP (~$8 USD) → subir a $47.000 COP</div>
+      </div>
+    </div>
+    <div class="lrung" style="background:#EEEDFE">
+      <div class="lnum">2</div>
+      <div class="linfo">
+        <div class="ltitle">CORE — Masterclass "Palomitas que Pagan: Sistema Completo"</div>
+        <div class="ldesc">Funnel hacking, oferta irresistible, landing page, plataformas de pago, Meta + TikTok Ads, puesta en marcha. Todo incluido.</div>
+        <div class="lprice" style="color:#534AB7">$297.000 – $497.000 COP (~$72–$120 USD)</div>
+      </div>
+    </div>
+    <div class="lrung" style="background:#EAF3DE">
+      <div class="lnum">3</div>
+      <div class="linfo">
+        <div class="ltitle">HIGH TICKET — Mentoría 1:1 "Implementación Garantizada"</div>
+        <div class="ldesc">Para quienes no manejan la parte técnica. Juan Carlos implementa contigo en sesiones individuales hasta que funcione.</div>
+        <div class="lprice" style="color:#0F6E56">$1.200.000 – $2.400.000 COP (~$290–$580 USD)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stitle" style="font-size:14px;margin:.75rem 0 .4rem">Stack de valor de la Masterclass (oferta core)</div>
+  <div class="stack-row"><span class="stack-name">Masterclass completa (8+ horas de implementación)</span><span class="stack-price">$800.000</span></div>
+  <div class="stack-row"><span class="stack-name">eBook 35 recetas gourmet (incluido)</span><span class="stack-price">$97.000</span></div>
+  <div class="stack-row"><span class="stack-name">Funnel hacking de negocios reales de palomitas en Meta</span><span class="stack-price">$350.000</span></div>
+  <div class="stack-row"><span class="stack-name">Plantilla de landing page lista para copiar</span><span class="stack-price">$250.000</span></div>
+  <div class="stack-row"><span class="stack-name">Configuración de plataformas de pago paso a paso</span><span class="stack-price">$150.000</span></div>
+  <div class="stack-row"><span class="stack-name">Guía de Meta Ads + TikTok para palomitas gourmet</span><span class="stack-price">$450.000</span></div>
+  <div class="stack-row"><span class="stack-name">Checklist de puesta en marcha (con IA incluida)</span><span class="stack-price">$120.000</span></div>
+  <div class="stack-row"><span class="stack-name">Acceso a comunidad privada de alumnos</span><span class="stack-price">$200.000</span></div>
+  <div class="stack-total"><span>Valor total percibido</span><span>$2.417.000 COP</span></div>
+  <div class="stack-real"><span>Precio de lanzamiento</span><span>$297.000 COP</span></div>
+
+  <div class="hb-green hbox" style="margin-top:.6rem"><strong>Ratio valor/precio:</strong> 8.1x — El prospecto recibe $2.4M en valor por $297k. Hormozi: cuando el valor percibido es 5–10x el precio, la venta se vuelve obvia.</div>
+
+  <div class="stitle" style="font-size:14px;margin:.75rem 0 .4rem">3 bonos aplastantes (destruyen objeciones)</div>
+  <div class="obj-row"><div class="obj-q">Bono 1 — "Mis primeras 10 ventas garantizadas" (destruye: "¿y si no vendo nada?")</div><div class="obj-a">Revisión personalizada de tu oferta + copy + landing antes de publicar. Si la lanzamos juntos y no haces tus primeras 10 ventas en 30 días, te devuelvo el dinero.</div></div>
+  <div class="obj-row"><div class="obj-q">Bono 2 — "El Kit de Automatización con IA" (destruye: "no tengo tiempo")</div><div class="obj-a">Chatbot preentrenado para responder preguntas sobre palomitas. Respuestas automáticas de WhatsApp. Scripts de ventas listos. Tú configuras una vez y trabajas 2 horas por semana.</div></div>
+  <div class="obj-row"><div class="obj-q">Bono 3 — Sesión de revisión a los 15 días (destruye: "me voy a quedar atascado")</div><div class="obj-a">Llamada grupal de 60 min donde revisamos qué está funcionando y qué ajustar. Incluida para todos los de lanzamiento.</div></div>
+
+  <div class="card" style="margin-top:.5rem"><div class="card-label">La garantía</div><div class="card-val"><strong>"Garantía Palomita de Oro":</strong> Si implementas el sistema durante 30 días y no logras al menos 3 ventas del ebook o algún ingreso de la masterclass, te devolvemos el 100% sin preguntas. Si funciona para miles de productos digitales en LATAM, va a funcionar para ti — o te regresamos tu dinero.</div></div>
+
+  <button class="action-btn" onclick="sendPrompt('Escribe la página de ventas completa de la Masterclass Palomitas que Pagan con stack de valor y garantía')">Página de ventas completa ↗</button>
+  <button class="action-btn" onclick="sendPrompt('Crea el VSL de 90 segundos para la Masterclass Palomitas que Pagan')">VSL 90 segundos ↗</button>
+</div>
+
+<!-- ═══ PANEL 3: PLAN 90 DÍAS ═══ -->
+<div class="panel" id="p3">
+  <div class="stitle">Plan de 90 días — De $0 al primer ingreso</div>
+  <div class="sdesc">Hormozi: primero clientes con dinero real, luego audiencia, luego ads. Nunca al revés.</div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-l">Meta mes 1</div><div class="kpi-v">3 ventas</div></div>
+    <div class="kpi"><div class="kpi-l">Meta mes 2</div><div class="kpi-v">$3M COP</div></div>
+    <div class="kpi"><div class="kpi-l">Meta mes 3</div><div class="kpi-v">$8M COP</div></div>
+    <div class="kpi"><div class="kpi-l">Meta 12 meses</div><div class="kpi-v">$80M COP</div></div>
+  </div>
+
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-week">Semana 1 — Fundamentos (NO tocar redes aún)</div>
+      <div class="tl-task">Terminar el ebook de 35 recetas y subirlo a Gumroad o Hotmart</div>
+      <div class="tl-sub">Un PDF bien diseñado en Canva. No perfecto — publicado. Precio: $47.000 COP.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Semana 1 — Outreach caliente (las primeras ventas)</div>
+      <div class="tl-task">Mensaje a 30 contactos de WhatsApp con el método Kennedy</div>
+      <div class="tl-sub">"Oye, estoy lanzando algo sobre negocio de palomitas gourmet desde casa. ¿Te interesaría ver de qué se trata?" — Sin vender directo. Con curiosidad. Meta: 3 ventas del ebook esta semana.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Semana 2 — Primera validación de la Masterclass</div>
+      <div class="tl-task">Pre-vender la Masterclass a los compradores del ebook</div>
+      <div class="tl-sub">Oferta de founders: "Estoy armando la masterclass completa. Los primeros 5 que paguen hoy la obtienen a $197.000 — después sube a $397.000." Vende la masterclass ANTES de terminarla. Esto es lo que Hormozi llama preselling.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Semanas 2–3 — Construir la Masterclass</div>
+      <div class="tl-task">Grabar y montar la masterclass con los alumnos founders</div>
+      <div class="tl-sub">Hotmart o Teachable. 5–8 módulos. Cada módulo: problema → solución → acción. Los founders participan en tiempo real — eso es el contenido. Tú construyes mientras ellos aprenden.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Semana 3–4 — Landing page y embudo</div>
+      <div class="tl-task">Montar la landing page con el stack de valor y la garantía</div>
+      <div class="tl-sub">Systeme.io (gratuito) o Carrd ($19 USD/año). Una sola página: problema → solución → stack → garantía → CTA. Sin menú, sin distracciones. Solo una decisión.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Semana 4 — Contenido orgánico</div>
+      <div class="tl-task">Publicar 3 Reels semanales en Instagram + TikTok</div>
+      <div class="tl-sub">Hook: el dolor del avatar. Desarrollo: palomitas gourmet como negocio digital. CTA: "Link en bio para el sistema completo." No vender — demostrar. Las ventas vienen después del contenido.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Mes 2 — Primeros testimoniales y prueba social</div>
+      <div class="tl-task">Documentar los resultados de los founders</div>
+      <div class="tl-sub">Screenshots de ventas, fotos de palomitas, videos del proceso. Esto es el combustible de los anuncios. Sin testimoniales reales, los ads no convierten.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Mes 2–3 — Ads cuando ya funciona orgánico</div>
+      <div class="tl-task">Primera campaña en Meta Ads con $200.000–$500.000 COP/mes</div>
+      <div class="tl-sub">Objetivo: leads para la landing. Nunca escalar ads sin tener primero 5+ clientes con resultados. Los ads amplifican lo que ya funciona — no validan lo que no probaste.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-week">Mes 3 — Primera mentoría 1:1</div>
+      <div class="tl-task">Ofrecer mentoría a los mejores alumnos de la masterclass</div>
+      <div class="tl-sub">Precio: $1.200.000 COP. 4 sesiones de 60 min. Solo 3 cupos. Los mejores alumnos son los mejores candidatos — ya confían en ti y quieren más.</div>
+    </div>
+  </div>
+
+  <div class="hb-amber hbox"><strong>La regla de las 5–10 horas/semana:</strong> Con ese tiempo, puedes hacer UNA cosa bien. La secuencia correcta es: Semana 1: ebook publicado. Semana 2: outreach. Semana 3: presell masterclass. Semana 4: landing. Mes 2: contenido. Mes 3: ads. Intentar todo a la vez = nada a medias.</div>
+
+  <button class="action-btn" onclick="sendPrompt('Escribe el mensaje de outreach caliente para WhatsApp de Palomitas que Pagan para enviar a 30 contactos esta semana')">Script de outreach semana 1 ↗</button>
+  <button class="action-btn" onclick="sendPrompt('Diseña el presell de la masterclass Palomitas que Pagan para los primeros 5 founders')">Presell para founders ↗</button>
+</div>
+
+<!-- ═══ PANEL 4: MENSAJES & COPY ═══ -->
+<div class="panel" id="p4">
+  <div class="stitle">Mensajes y Copy listo para usar</div>
+  <div class="sdesc">Todo basado en las palabras exactas de tu avatar. Kennedy: el copy que usa las palabras del cliente convierte 5x más.</div>
+
+  <div class="card-label" style="margin-bottom:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">Headline principal — Landing page</div>
+  <div class="copy">De $0 a tus primeros ingresos digitales en 30 días — vendiendo palomitas gourmet desde casa, sin local, sin experiencia previa.</div>
+
+  <div class="card-label" style="margin-bottom:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">Subheadline</div>
+  <div class="copy">El sistema paso a paso que combina el boom del snack gourmet en LATAM con estrategia digital, automatización e inteligencia artificial — para que tú seas el primero en dominarlo.</div>
+
+  <div class="card-label" style="margin-bottom:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">One-liner (para bio, presentación, pitch)</div>
+  <div class="copy">Ayudo a personas en LATAM a generar sus primeros ingresos digitales vendiendo palomitas gourmet desde casa — con un sistema probado de 30 días, sin experiencia previa ni local físico.</div>
+
+  <div class="card-label" style="margin-bottom:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">Hook Reel #1 — El número que duele</div>
+  <div class="copy">El mercado de snacks gourmet en LATAM crece al 23% anual. Nadie está dominando este nicho en internet todavía. Esto es lo que pasa cuando lo haces primero.</div>
+
+  <div class="card-label" style="margin-bottom:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">Hook Reel #2 — El sueño desde casa</div>
+  <div class="copy">¿Y si te dijera que puedes generar tus primeros $500 USD al mes vendiendo palomitas gourmet por internet — desde tu casa, sin local, sin experiencia, en 30 días?</div>
+
+  <div class="card-label" style="margin-bottom:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">Hook Reel #3 — La frustración del avatar</div>
+  <div class="copy">Intenté vender servicios digitales. No funcionó. Intenté dropshipping. No funcionó. Luego descubrí las palomitas gourmet — y por primera vez vi que había algo que la gente realmente quería comprar.</div>
+
+  <div class="card-label" style="margin-bottom:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">Mensaje de WhatsApp — Outreach caliente semana 1</div>
+  <div class="copy">Hola [nombre], estoy lanzando algo que creo que te puede interesar. Estoy armando un sistema para montar un negocio digital vendiendo palomitas gourmet desde casa — sin local ni experiencia. El mercado está explotando y nadie lo está haciendo en internet todavía. ¿Te mando info de cómo funciona?</div>
+
+  <div class="card-label" style="margin-bottom:5px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#999">Anuncio Meta — Desde la frustración</div>
+  <div class="copy">Llevabas tiempo queriendo montar tu propio negocio digital.
+
+Intentaste vender cosas por redes. No funcionó.
+Compraste cursos que no terminaste. Pasó el tiempo.
+Y sigues en el mismo punto.
+
+Palomitas que Pagan es diferente. No es "otro curso de marketing".
+
+Es un sistema completo para montar tu negocio de palomitas gourmet en internet — desde cero, paso a paso, con automatización e IA incluida.
+
+30 días. Desde casa. Sin local. Sin experiencia previa.
+
+👇 Toca el link y ve cómo funciona.</div>
+
+  <button class="action-btn" onclick="sendPrompt('Escribe el guion completo de un Reel de 60 segundos para Palomitas que Pagan listo para grabar')">Guion Reel completo ↗</button>
+  <button class="action-btn" onclick="sendPrompt('Crea la secuencia completa de 5 emails de nurture para leads de Palomitas que Pagan')">Secuencia de emails ↗</button>
+</div>
+
+<!-- ═══ PANEL 5: ALERTA CRÍTICA ═══ -->
+<div class="panel" id="p5">
+  <div class="stitle">Alerta crítica — Lo que puede matar este negocio</div>
+  <div class="sdesc">Honestidad radical antes que comodidad. Esto es lo que el diagnóstico revela como riesgos reales.</div>
+
+  <div class="hb-coral hbox"><strong>Riesgo #1 — Obstáculo interno confirmado:</strong> Dijiste literalmente: "Me quedo en el aprendizaje y no en la ejecución." Eso es el enemigo número uno de este plan. Ninguna oferta, ningún copy, ningún sistema funciona si no se publica. La acción que importa esta semana es UNA: publicar el ebook y enviar 30 mensajes de WhatsApp. Solo eso.</div>
+
+  <div class="hb-coral hbox"><strong>Riesgo #2 — El precio del ebook está subvalorado:</strong> $33.700 COP (~$8 USD) es demasiado barato. Precios muy bajos atraen compradores que no implementan y no compran el upsell. Sube a $47.000–$67.000 COP inmediatamente. El precio correcto filtra y califica.</div>
+
+  <div class="hb-warn hbox"><strong>Riesgo #3 — No crecer redes antes de validar:</strong> Dijiste que quieres "aumentar Instagram y Facebook para que te conozcan más." Ese es el camino lento. Con 5–10 horas/semana, el tiempo de construir audiencia antes de validar la oferta es un lujo que no tienes. Primero vende. Luego crece la audiencia con testimoniales reales.</div>
+
+  <div class="hb-warn hbox"><strong>Riesgo #4 — El nicho es correcto pero la promesa necesita un ajuste:</strong> La promesa actual mezcla dos avatares: el que quiere vender palomitas físicamente + el que quiere montar un negocio digital. Elige uno para el mensaje principal. Recomendación: el avatar del negocio digital que usa las palomitas como vehículo — ese tiene más LTV y escala mejor.</div>
+
+  <div class="hb-green hbox"><strong>Lo que sí está perfectamente estructurado:</strong> La escalera ebook → masterclass → mentoría 1:1 es exactamente como Hormozi lo diseñaría. El diferenciador de IA + automatización en un nicho donde nadie lo hace es genuino y poderoso. El mercado del snack gourmet en LATAM tiene datos reales de crecimiento. Todo está bien diseñado — solo falta ejecutar.</div>
+
+  <div class="card"><div class="card-label">La única pregunta que importa hoy</div><div class="card-val">¿Cuándo exactamente esta semana vas a publicar el ebook y enviar los 30 mensajes de WhatsApp? No "pronto". No "cuando esté listo". Una fecha y una hora específicas. Eso es lo que separa el negocio que existe del negocio que sigue siendo una idea.</div></div>
+
+  <div class="hb-purple hbox"><strong>Hormozi lo diría así:</strong> "El negocio perfecto que nunca se lanza vale exactamente $0. El negocio imperfecto que se lanza hoy vale infinitamente más. Publica. Vende. Mejora después."</div>
+
+  <button class="action-btn" onclick="sendPrompt('Dame el plan de acción exacto para esta semana con Palomitas que Pagan: qué hacer el lunes, miércoles y viernes en bloques de 2 horas')">Mi plan de acción esta semana ↗</button>
+  <button class="action-btn" onclick="sendPrompt('Construye la Grand Slam Offer completa de Palomitas que Pagan con todos los detalles del stack, bonos, garantía y precio final')">Construir la oferta completa ↗</button>
+</div>
+
+</div>
+
+<script>
+const tabs=document.querySelectorAll('.ntab');
+const panels=document.querySelectorAll('.panel');
+function sw(i){
+  tabs.forEach((t,j)=>t.classList.toggle('on',i===j));
+  panels.forEach((p,j)=>p.classList.toggle('on',i===j));
+}
+</script>
